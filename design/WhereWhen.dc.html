@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Where and when</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1A2A1F;background:#F5F0E6}
+*{box-sizing:border-box}
+a{color:#1A2A1F}a:hover{color:#000000}
+input::placeholder{color:#6B6F62}
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;background:#F5F0E6">
+
+<header style="max-width:960px;margin:0 auto;padding:0 clamp(20px,4vw,40px);height:80px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+<a href="Main.dc.html" aria-label="Up For home" style="display:flex;align-items:center;gap:10px;text-decoration:none">
+<span aria-hidden="true" style="width:16px;height:16px;border-radius:999px;background:#E8B04B"></span>
+<span style="font-size:19px;font-weight:800;letter-spacing:-0.03em">up for</span>
+</a>
+<span style="font-size:14px;font-weight:600;color:#5E6B5F">Step 2 of 3</span>
+</header>
+<div aria-hidden="true" style="max-width:960px;margin:0 auto;padding:0 clamp(20px,4vw,40px);display:flex;gap:6px">
+<span style="flex:1;height:4px;border-radius:999px;background:#1F3D2B"></span>
+<span style="flex:1;height:4px;border-radius:999px;background:#1F3D2B"></span>
+<span style="flex:1;height:4px;border-radius:999px;background:#E7DCC4"></span>
+</div>
+
+<main style="max-width:960px;margin:0 auto;padding:56px clamp(20px,4vw,40px) 48px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<h1 style="margin:0;font-size:clamp(32px,4vw,44px);line-height:1.1;font-weight:800;letter-spacing:-0.035em">Where and when?</h1>
+<p style="margin:0;font-size:17px;color:#5E6B5F">So we only suggest plans you can actually get to.</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+
+<section aria-labelledby="where-h" style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<h2 id="where-h" style="margin:0;font-size:18px;font-weight:700">Where</h2>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<div style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px;min-width:0">
+<label for="area" style="font-size:13px;font-weight:700">Your area</label>
+<input id="area" type="text" value="{{area}}" sc-camel-on-change="{{onArea}}" placeholder="Neighborhood or city" style="height:52px;padding:0 18px;border:0;border-radius:999px;background:#FBF8F1;font:inherit;font-size:16px;color:#1A2A1F">
+</div>
+<button type="button" style="align-self:flex-end;height:52px;padding:0 18px;border:1.5px solid #1A2A1F;border-radius:999px;background:transparent;font:inherit;font-size:14px;font-weight:700;color:#1A2A1F;display:flex;align-items:center;gap:8px;cursor:pointer"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM9.5 9.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"></path></svg>Use my location</button>
+</div>
+<div role="group" aria-label="How far will you go" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px">
+<sc-for list="{{dists}}" as="d" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{d.on}}" sc-camel-on-click="{{d.pick}}" style="min-height:64px;padding:10px 14px;border:0;border-radius:16px;background:{{d.bg}};color:{{d.fg}};font:inherit;text-align:left;display:flex;flex-direction:column;gap:2px;cursor:pointer"><span style="font-size:15px;font-weight:700">{{d.label}}</span><span style="font-size:13px">{{d.sub}}</span></button>
+</sc-for>
+</div>
+<div aria-hidden="true" style="position:relative;height:260px;border-radius:24px;background:#E7DCC4;overflow:hidden">
+<div style="position:absolute;left:8%;top:14%;width:34%;height:38%;border-radius:40%;background:#6E8B3D"></div>
+<div style="position:absolute;right:6%;bottom:10%;width:28%;height:30%;border-radius:45%;background:#6E8B3D"></div>
+<div style="position:absolute;right:14%;top:8%;width:18%;height:22%;border-radius:50%;background:#8DB8CC"></div>
+<div style="position:absolute;left:0;right:0;top:58%;height:8px;background:#FBF8F1"></div>
+<div style="position:absolute;top:0;bottom:0;left:54%;width:8px;background:#FBF8F1"></div>
+<div style="position:absolute;left:50%;top:50%;width:{{ring}};height:{{ring}};transform:translate(-50%,-50%);border-radius:999px;border:2px solid #1F3D2B;background:rgba(31,61,43,0.14)"></div>
+<div style="position:absolute;left:50%;top:50%;width:16px;height:16px;transform:translate(-50%,-50%);border-radius:999px;background:#C2643C;border:3px solid #FBF8F1"></div>
+</div>
+</section>
+
+<section aria-labelledby="when-h" style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<h2 id="when-h" style="margin:0;font-size:18px;font-weight:700">When are you usually free?</h2>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{times}}" as="t" hint-placeholder-count="6">
+<button type="button" aria-pressed="{{t.on}}" sc-camel-on-click="{{t.toggle}}" style="height:44px;padding:0 18px;border:0;border-radius:999px;background:{{t.bg}};color:{{t.fg}};font:inherit;font-size:15px;font-weight:600;cursor:pointer">{{t.label}}</button>
+</sc-for>
+</div>
+<div style="margin-top:8px;padding:20px;border-radius:20px;background:#FBF8F1;display:flex;align-items:center;justify-content:space-between;gap:16px">
+<div style="display:flex;flex-direction:column;gap:2px">
+<span id="lm-label" style="font-size:15px;font-weight:700">Last-minute plans</span>
+<span style="font-size:14px;color:#5E6B5F">Ping me when something nearby starts within the hour.</span>
+</div>
+<button type="button" aria-labelledby="lm-label" aria-pressed="{{lastMin}}" sc-camel-on-click="{{toggleLast}}" style="flex:0 0 auto;width:56px;height:32px;padding:3px;border:0;border-radius:999px;background:{{switchBg}};display:flex;justify-content:{{switchJustify}};cursor:pointer"><span style="width:26px;height:26px;border-radius:999px;background:#FBF8F1"></span></button>
+</div>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#5E6B5F">Not set in stone. You can always ask for something outside these times.</p>
+</section>
+
+</div>
+</main>
+
+<footer style="border-top:1px solid #E2D9C6">
+<div style="max-width:960px;margin:0 auto;padding:20px clamp(20px,4vw,40px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+<a href="Interests.dc.html" style="font-size:15px;font-weight:700;padding:12px 4px">Back</a>
+<a href="ProfileSetup.dc.html" style="height:52px;padding:0 32px;border-radius:999px;background:#E8B04B;color:#1A2A1F;display:inline-flex;align-items:center;font-size:16px;font-weight:700;text-decoration:none">Continue</a>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:950}}">
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const dist = s.dist || 'walk';
+    const area = s.area ?? 'Roma Norte, Mexico City';
+    const lastMin = s.lastMin ?? true;
+    const tsel = s.tsel || { 'Weekday evenings': 1, 'Weekend mornings': 1, 'Weekend afternoons': 1 };
+    const dists = [
+      { id: 'walk', label: 'Walking', sub: 'About 15 min' },
+      { id: 'ride', label: 'Short ride', sub: 'About 30 min' },
+      { id: 'city', label: 'Anywhere', sub: 'Across the city' }
+    ].map((d) => ({
+      ...d,
+      on: d.id === dist,
+      bg: d.id === dist ? '#1F3D2B' : '#FBF8F1',
+      fg: d.id === dist ? '#F5F0E6' : '#1A2A1F',
+      pick: () => this.setState({ dist: d.id })
+    }));
+    const times = ['Weekday mornings', 'Weekday lunch', 'Weekday evenings', 'Weekend mornings', 'Weekend afternoons', 'Weekend evenings']
+      .map((label) => {
+        const on = !!tsel[label];
+        return {
+          label, on,
+          bg: on ? '#1F3D2B' : '#FBF8F1',
+          fg: on ? '#F5F0E6' : '#1A2A1F',
+          toggle: () => {
+            const n = { ...tsel };
+            if (n[label]) delete n[label]; else n[label] = 1;
+            this.setState({ tsel: n });
+          }
+        };
+      });
+    return {
+      area,
+      onArea: (e) => this.setState({ area: e.target.value }),
+      dists,
+      ring: dist === 'walk' ? '120px' : dist === 'ride' ? '200px' : '320px',
+      times,
+      lastMin,
+      switchBg: lastMin ? '#1F3D2B' : '#CDBF9F',
+      switchJustify: lastMin ? 'flex-end' : 'flex-start',
+      toggleLast: () => this.setState({ lastMin: !lastMin })
+    };
+  }
+}
+</script>
+
+
+</body></html>

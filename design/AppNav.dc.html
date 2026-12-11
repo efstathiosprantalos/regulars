@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>App navigation</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav aria-label="App" style="width:100%;background:#1F3D2B;color:#F5F0E6;font-family:'Plus Jakarta Sans',system-ui,sans-serif">
+<div style="max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px);height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+<a href="Home.dc.html" aria-label="Up For home" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#F5F0E6">
+<span aria-hidden="true" style="width:16px;height:16px;border-radius:999px;background:#E8B04B"></span>
+<span style="font-size:19px;font-weight:800;letter-spacing:-0.03em">up for</span>
+</a>
+<div style="display:flex;align-items:center;gap:4px">
+<a href="Home.dc.html" aria-current="{{homeCurrent}}" style="padding:11px 14px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:700;color:#F5F0E6;background:{{homeBg}}">Home</a>
+<a href="MyPlans.dc.html" aria-current="{{plansCurrent}}" style="padding:11px 14px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:700;color:#F5F0E6;background:{{plansBg}}">My plans</a>
+<a href="Profile.dc.html" aria-label="Profile and settings" aria-current="{{profileCurrent}}" style="margin-left:8px;width:44px;height:44px;border-radius:999px;background:#E8B04B;color:#1A2A1F;border:2px solid {{profileRing}};display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;text-decoration:none">AL</a>
+</div>
+</div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;active&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;plans&quot;,&quot;profile&quot;,&quot;none&quot;],&quot;default&quot;:&quot;home&quot;},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:72}}">
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active ?? 'home';
+    const on = (k) => a === k;
+    return {
+      homeBg: on('home') ? '#2C5239' : 'transparent',
+      plansBg: on('plans') ? '#2C5239' : 'transparent',
+      profileRing: on('profile') ? '#F5F0E6' : 'transparent',
+      homeCurrent: on('home') ? 'page' : undefined,
+      plansCurrent: on('plans') ? 'page' : undefined,
+      profileCurrent: on('profile') ? 'page' : undefined
+    };
+  }
+}
+</script>
+
+
+</body></html>

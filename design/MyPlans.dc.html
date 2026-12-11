@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>My plans</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1A2A1F;background:#F5F0E6}
+*{box-sizing:border-box}
+a{color:#1A2A1F}a:hover{color:#000000}
+.row:hover{background:#FFFFFF}
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;background:#F5F0E6">
+<dc-import name="AppNav" active="plans" hint-size="100%,72px"></dc-import>
+
+<main style="max-width:800px;margin:0 auto;padding:48px clamp(20px,4vw,40px) 72px;display:flex;flex-direction:column;gap:28px">
+<h1 style="margin:0;font-size:clamp(32px,4.4vw,48px);line-height:1.08;font-weight:800;letter-spacing:-0.04em">My plans</h1>
+<div role="group" aria-label="Show plans" style="align-self:flex-start;display:flex;padding:4px;border-radius:999px;background:#E7DCC4">
+<button type="button" aria-pressed="{{isUp}}" sc-camel-on-click="{{toUp}}" style="height:44px;padding:0 22px;border:0;border-radius:999px;background:{{upBg}};font:inherit;font-size:14px;font-weight:700;color:#1A2A1F;cursor:pointer">Upcoming</button>
+<button type="button" aria-pressed="{{isPast}}" sc-camel-on-click="{{toPast}}" style="height:44px;padding:0 22px;border:0;border-radius:999px;background:{{pastBg}};font:inherit;font-size:14px;font-weight:700;color:#1A2A1F;cursor:pointer">Past</button>
+</div>
+
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+<li>
+<a href="{{r.href}}" class="row" style="display:flex;align-items:center;gap:16px;padding:16px;border-radius:24px;background:#FBF8F1;text-decoration:none">
+<span aria-hidden="true" style="flex:0 0 56px;height:56px;border-radius:16px;background:{{r.tile}};display:flex;align-items:center;justify-content:center"><svg width="28" height="28" sc-camel-view-box="0 0 24 24" fill="none" stroke="{{r.ink}}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{{r.icon}}"></path></svg></span>
+<span style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:16px;font-weight:700">{{r.title}}</span>
+<span style="font-size:14px;color:#5E6B5F">{{r.meta}}</span>
+</span>
+<span style="flex:0 0 auto;padding:6px 12px;border-radius:999px;background:{{r.sbg}};color:{{r.sfg}};font-size:13px;font-weight:700">{{r.status}}</span>
+</a>
+</li>
+</sc-for>
+</ul>
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:24px;border-radius:24px;background:#1F3D2B;color:#F5F0E6">
+<span style="font-size:18px;font-weight:700">Up for something else?</span>
+<a href="Home.dc.html" style="height:48px;padding:0 24px;border-radius:999px;background:#E8B04B;color:#1A2A1F;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">Ask</a>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  renderVals() {
+    const past = !!(this.state && this.state.past);
+    const I = {
+      soccer: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 8l3.5 2.5-1.3 4h-4.4l-1.3-4z',
+      games: 'M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM9 9h.01M15 9h.01M9 15h.01M15 15h.01M12 12h.01',
+      climb: 'M3 20l6-10 4 6 3-4 5 8z',
+      coffee: 'M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 11h2a2 2 0 0 1 0 4h-2M9 3v3M12 3v3',
+      run: 'M3 12h4l3-7 4 14 3-7h4',
+      trivia: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01'
+    };
+    const inS = { status: "You're in", sbg: '#1F3D2B', sfg: '#F5F0E6' };
+    const upcoming = [
+      { title: 'Pickup soccer', meta: 'Today, 7:30 pm · Parque México · 7 going', href: 'PlanDetails.dc.html', tile: '#6E8B3D', ink: '#F5F0E6', icon: I.soccer, ...inS },
+      { title: 'Coffee in 20 min', meta: 'Asked 2 min ago · Roma Norte', href: 'Matching.dc.html', tile: '#8DB8CC', ink: '#1A2A1F', icon: I.coffee, status: 'Finding people', sbg: '#E8B04B', sfg: '#1A2A1F' },
+      { title: 'Board games', meta: 'Fri, 8:00 pm · Café in Roma Norte · 5 going', href: 'PlanDetails.dc.html', tile: '#C2643C', ink: '#F5F0E6', icon: I.games, ...inS },
+      { title: 'Bouldering', meta: 'Sat, 11:00 am · Climbing gym in Narvarte · 3 going', href: 'Proposal.dc.html', tile: '#D9C9A8', ink: '#1A2A1F', icon: I.climb, status: 'Waiting for you', sbg: '#E7DCC4', sfg: '#1A2A1F' }
+    ];
+    const pastRows = [
+      { title: 'Sunrise run', meta: 'Sun, Dec 7 · Bosque de Chapultepec · 5 went', href: 'Feedback.dc.html', tile: '#8DB8CC', ink: '#1A2A1F', icon: I.run, status: 'Rate it', sbg: '#E8B04B', sfg: '#1A2A1F' },
+      { title: 'Trivia night', meta: 'Thu, Dec 4 · Bar on Álvaro Obregón · 6 went', href: 'PlanDetails.dc.html', tile: '#E8B04B', ink: '#1A2A1F', icon: I.trivia, status: 'Went', sbg: '#E7DCC4', sfg: '#1A2A1F' },
+      { title: 'Coffee and a walk', meta: 'Mon, Dec 1 · Parque España · 4 went', href: 'PlanDetails.dc.html', tile: '#43602F', ink: '#F5F0E6', icon: I.coffee, status: 'Went', sbg: '#E7DCC4', sfg: '#1A2A1F' }
+    ];
+    return {
+      isUp: !past,
+      isPast: past,
+      upBg: past ? 'transparent' : '#FBF8F1',
+      pastBg: past ? '#FBF8F1' : 'transparent',
+      toUp: () => this.setState({ past: false }),
+      toPast: () => this.setState({ past: true }),
+      rows: past ? pastRows : upcoming
+    };
+  }
+}
+</script>
+
+
+</body></html>

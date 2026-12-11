@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Home</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1A2A1F;background:#F5F0E6}
+*{box-sizing:border-box}
+a{color:#1A2A1F}a:hover{color:#000000}
+input::placeholder{color:#6B6F62}
+.chip:hover{background:#365F43}
+.row:hover{background:#FFFFFF}
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;background:#F5F0E6">
+<dc-import name="AppNav" active="home" hint-size="100%,72px"></dc-import>
+
+<section style="background:#1F3D2B;color:#F5F0E6;padding:clamp(40px,6vw,72px) 0 clamp(48px,6vw,72px)">
+<div style="max-width:800px;margin:0 auto;padding:0 clamp(20px,4vw,40px);display:flex;flex-direction:column;gap:20px">
+<h1 style="margin:0;font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;letter-spacing:-0.04em">Hey Alex. What are you up for?</h1>
+<div style="margin-top:8px;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 24px;border-radius:40px;background:#FBF8F1">
+<div style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;padding:6px 0">
+<label for="ask" style="font-size:12px;font-weight:700;color:#1A2A1F">Say it how you'd text a friend</label>
+<input id="ask" type="text" value="{{prompt}}" sc-camel-on-change="{{onPrompt}}" placeholder="Pickup soccer tonight, coffee in 20 minutes…" style="width:100%;min-width:0;border:0;padding:0;background:transparent;font:inherit;font-size:17px;color:#1A2A1F;outline-offset:4px">
+</div>
+<button type="button" aria-label="Say it out loud" style="flex:0 0 auto;width:48px;height:48px;border:0;border-radius:999px;background:#EDE6D6;color:#1A2A1F;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+</button>
+<a href="Matching.dc.html" aria-label="Find people" style="flex:0 0 auto;width:52px;height:52px;border-radius:999px;background:#E8B04B;color:#1A2A1F;display:flex;align-items:center;justify-content:center">
+<svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
+</a>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
+<button type="button" class="chip" sc-camel-on-click="{{c.pick}}" style="height:44px;padding:0 18px;border:0;border-radius:999px;background:#2C5239;font:inherit;font-size:14px;font-weight:600;color:#F5F0E6;cursor:pointer">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+</section>
+
+<main style="max-width:800px;margin:0 auto;padding:48px clamp(20px,4vw,40px) 72px;display:flex;flex-direction:column;gap:40px">
+
+<section aria-labelledby="next-h" style="display:flex;flex-direction:column;gap:14px">
+<h2 id="next-h" style="margin:0;font-size:20px;font-weight:700;letter-spacing:-0.02em">Your next plan</h2>
+<a href="MyPlans.dc.html" class="row" style="display:flex;align-items:center;gap:16px;padding:16px;border-radius:24px;background:#FBF8F1;text-decoration:none">
+<span aria-hidden="true" style="flex:0 0 64px;height:64px;border-radius:18px;background:#C2643C;display:flex;align-items:center;justify-content:center"><svg width="32" height="32" sc-camel-view-box="0 0 24 24" fill="none" stroke="#F5F0E6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM9 9h.01M15 9h.01M9 15h.01M15 15h.01M12 12h.01"></path></svg></span>
+<span style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:17px;font-weight:700">Board games</span>
+<span style="font-size:14px;color:#5E6B5F">Fri, 8:00 pm · Café in Roma Norte · 5 going</span>
+</span>
+<span style="flex:0 0 auto;padding:6px 12px;border-radius:999px;background:#1F3D2B;color:#F5F0E6;font-size:13px;font-weight:700">You're in</span>
+</a>
+</section>
+
+<section aria-labelledby="open-h" style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">
+<h2 id="open-h" style="margin:0;font-size:20px;font-weight:700;letter-spacing:-0.02em">Open spots near you</h2>
+<span style="font-size:14px;color:#5E6B5F">Roma Norte · walking distance</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{open}}" as="o" hint-placeholder-count="4">
+<a href="Proposal.dc.html" class="row" style="display:flex;align-items:center;gap:16px;padding:16px;border-radius:24px;background:#FBF8F1;text-decoration:none">
+<span aria-hidden="true" style="flex:0 0 56px;height:56px;border-radius:16px;background:{{o.tile}};display:flex;align-items:center;justify-content:center"><svg width="28" height="28" sc-camel-view-box="0 0 24 24" fill="none" stroke="{{o.ink}}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{{o.icon}}"></path></svg></span>
+<span style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:16px;font-weight:700">{{o.title}}</span>
+<span style="font-size:14px;color:#5E6B5F">{{o.meta}}</span>
+</span>
+<span style="flex:0 0 auto;font-size:14px;font-weight:700">{{o.spots}}</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1150}}">
+class Component extends DCLogic {
+  renderVals() {
+    const prompt = (this.state && this.state.prompt) || '';
+    const chips = ['Pickup soccer tonight', 'Coffee in 20 min', 'Climbing Saturday', 'Board games this weekend']
+      .map((label) => ({ label, pick: () => this.setState({ prompt: label }) }));
+    const open = [
+      { title: 'Sunset walk', meta: 'Today, 6:00 pm · Parque España · 8 min walk', spots: '2 spots', tile: '#6E8B3D', ink: '#F5F0E6', icon: 'M6 19a2 2 0 1 0 0-4a2 2 0 1 0 0 4M18 9a2 2 0 1 0 0-4a2 2 0 1 0 0 4M8 17h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7' },
+      { title: 'Trivia night', meta: 'Tonight, 9:00 pm · Bar on Álvaro Obregón · 6 min walk', spots: '1 spot', tile: '#E8B04B', ink: '#1A2A1F', icon: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01' },
+      { title: 'Bouldering', meta: 'Sat, 11:00 am · Climbing gym in Narvarte · 20 min ride', spots: '3 spots', tile: '#D9C9A8', ink: '#1A2A1F', icon: 'M3 20l6-10 4 6 3-4 5 8z' },
+      { title: 'Sunday brunch', meta: 'Sun, 11:00 am · Café in Condesa · 10 min walk', spots: '2 spots', tile: '#8DB8CC', ink: '#1A2A1F', icon: 'M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 11h2a2 2 0 0 1 0 4h-2M9 3v3M12 3v3' }
+    ];
+    return {
+      prompt,
+      onPrompt: (e) => this.setState({ prompt: e.target.value }),
+      chips,
+      open
+    };
+  }
+}
+</script>
+
+
+</body></html>

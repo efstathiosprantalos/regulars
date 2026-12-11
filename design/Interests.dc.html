@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Pick your interests</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1A2A1F;background:#F5F0E6}
+*{box-sizing:border-box}
+a{color:#1A2A1F}a:hover{color:#000000}
+input::placeholder{color:#6B6F62}
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;background:#F5F0E6">
+
+<header style="max-width:960px;margin:0 auto;padding:0 clamp(20px,4vw,40px);height:80px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+<a href="Main.dc.html" aria-label="Up For home" style="display:flex;align-items:center;gap:10px;text-decoration:none">
+<span aria-hidden="true" style="width:16px;height:16px;border-radius:999px;background:#E8B04B"></span>
+<span style="font-size:19px;font-weight:800;letter-spacing:-0.03em">up for</span>
+</a>
+<span style="font-size:14px;font-weight:600;color:#5E6B5F">Step 1 of 3</span>
+</header>
+<div aria-hidden="true" style="max-width:960px;margin:0 auto;padding:0 clamp(20px,4vw,40px);display:flex;gap:6px">
+<span style="flex:1;height:4px;border-radius:999px;background:#1F3D2B"></span>
+<span style="flex:1;height:4px;border-radius:999px;background:#E7DCC4"></span>
+<span style="flex:1;height:4px;border-radius:999px;background:#E7DCC4"></span>
+</div>
+
+<main style="max-width:960px;margin:0 auto;padding:56px clamp(20px,4vw,40px) 48px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<h1 style="margin:0;font-size:clamp(32px,4vw,44px);line-height:1.1;font-weight:800;letter-spacing:-0.035em">What are you up for?</h1>
+<p style="margin:0;font-size:17px;color:#5E6B5F">Pick a few. We use these to suggest plans. You can change them anytime.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:36px 40px">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="6">
+<section style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:15px;font-weight:700">{{g.name}}</h2>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{it.on}}" sc-camel-on-click="{{it.toggle}}" style="height:44px;padding:0 18px;border:0;border-radius:999px;background:{{it.bg}};color:{{it.fg}};font:inherit;font-size:15px;font-weight:600;cursor:pointer">{{it.label}}</button>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px;max-width:520px">
+<label for="other" style="font-size:15px;font-weight:700">Something else?</label>
+<input id="other" type="text" placeholder="Salsa dancing, chess in the park…" style="height:52px;padding:0 18px;border:0;border-radius:999px;background:#FBF8F1;font:inherit;font-size:16px;color:#1A2A1F">
+</div>
+</main>
+
+<footer style="border-top:1px solid #E2D9C6">
+<div style="max-width:960px;margin:0 auto;padding:20px clamp(20px,4vw,40px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+<a href="SignUp.dc.html" style="font-size:15px;font-weight:700;padding:12px 4px">Back</a>
+<div style="display:flex;align-items:center;gap:16px">
+<span style="font-size:14px;color:#5E6B5F">{{countLabel}}</span>
+<a href="WhereWhen.dc.html" style="height:52px;padding:0 32px;border-radius:999px;background:#E8B04B;color:#1A2A1F;display:inline-flex;align-items:center;font-size:16px;font-weight:700;text-decoration:none">Continue</a>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1000}}">
+class Component extends DCLogic {
+  renderVals() {
+    const sel = (this.state && this.state.sel) || { 'Pickup soccer': 1, 'Climbing': 1, 'Coffee': 1, 'Board games': 1 };
+    const data = [
+      { name: 'Sports', items: ['Pickup soccer', 'Basketball', 'Tennis', 'Volleyball'] },
+      { name: 'Outdoors', items: ['Hiking', 'Running', 'Climbing', 'Cycling'] },
+      { name: 'Food and drink', items: ['Coffee', 'Brunch', 'Tacos', 'Wine'] },
+      { name: 'Games', items: ['Board games', 'Trivia', 'Chess', 'Video games'] },
+      { name: 'Creative', items: ['Photography', 'Sketching', 'Live music', 'Pottery'] },
+      { name: 'Easygoing', items: ['Book club', 'Walks', 'Movies', 'Language exchange'] }
+    ];
+    const groups = data.map((g) => ({
+      name: g.name,
+      items: g.items.map((label) => {
+        const on = !!sel[label];
+        return {
+          label, on,
+          bg: on ? '#1F3D2B' : '#FBF8F1',
+          fg: on ? '#F5F0E6' : '#1A2A1F',
+          toggle: () => {
+            const n = { ...sel };
+            if (n[label]) delete n[label]; else n[label] = 1;
+            this.setState({ sel: n });
+          }
+        };
+      })
+    }));
+    const count = Object.keys(sel).length;
+    return { groups, countLabel: count + ' picked' };
+  }
+}
+</script>
+
+
+</body></html>

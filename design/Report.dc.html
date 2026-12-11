@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Report a problem</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1A2A1F;background:#F5F0E6}
+*{box-sizing:border-box}
+a{color:#1A2A1F}a:hover{color:#000000}
+textarea::placeholder{color:#6B6F62}
+input[type=radio],input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:#1F3D2B;flex:0 0 auto}
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;background:#F5F0E6">
+<dc-import name="AppNav" active="plans" hint-size="100%,72px"></dc-import>
+
+<main style="max-width:720px;margin:0 auto;padding:40px clamp(20px,4vw,40px) 72px;display:flex;flex-direction:column;gap:28px">
+<a href="PlanDetails.dc.html" style="align-self:flex-start;padding:10px 0;font-size:14px;font-weight:700;text-decoration:none">← Back to plan</a>
+<div style="display:flex;flex-direction:column;gap:8px">
+<h1 style="margin:0;font-size:clamp(32px,4.4vw,44px);line-height:1.08;font-weight:800;letter-spacing:-0.04em">Report a problem</h1>
+<p style="margin:0;font-size:16px;color:#5E6B5F">About: Pickup soccer · Today, Parque México</p>
+</div>
+<div role="note" style="padding:18px 20px;border-radius:20px;background:#E8B04B;font-size:16px;font-weight:600;line-height:1.5">If you're in danger right now, call your local emergency number first.</div>
+
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:28px">
+<section aria-labelledby="who-h" style="display:flex;flex-direction:column;gap:12px">
+<h2 id="who-h" style="margin:0;font-size:17px;font-weight:700">Who or what is this about?</h2>
+<div role="group" aria-labelledby="who-h" style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{who}}" as="w" hint-placeholder-count="8">
+<button type="button" aria-pressed="{{w.on}}" sc-camel-on-click="{{w.pick}}" style="height:44px;padding:0 18px;border:0;border-radius:999px;background:{{w.bg}};color:{{w.fg}};font:inherit;font-size:15px;font-weight:600;cursor:pointer">{{w.label}}</button>
+</sc-for>
+</div>
+</section>
+
+<fieldset style="margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:4px">
+<legend style="padding:0;margin-bottom:10px;font-size:17px;font-weight:700">What happened?</legend>
+<label style="display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px;border-radius:16px;background:#FBF8F1;font-size:15px"><input type="radio" name="what">Made me feel unsafe</label>
+<label style="display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px;border-radius:16px;background:#FBF8F1;font-size:15px"><input type="radio" name="what">Harassment or threats</label>
+<label style="display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px;border-radius:16px;background:#FBF8F1;font-size:15px"><input type="radio" name="what">Not who their profile said</label>
+<label style="display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px;border-radius:16px;background:#FBF8F1;font-size:15px"><input type="radio" name="what">Didn't show up</label>
+<label style="display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px;border-radius:16px;background:#FBF8F1;font-size:15px"><input type="radio" name="what">Something else</label>
+</fieldset>
+
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="details" style="font-size:17px;font-weight:700">Tell us more</label>
+<textarea id="details" rows="4" placeholder="What happened, and when?" style="padding:14px 18px;border:0;border-radius:20px;background:#FBF8F1;font:inherit;font-size:16px;line-height:1.5;color:#1A2A1F;resize:vertical"></textarea>
+</div>
+
+<label style="display:flex;align-items:center;gap:12px;min-height:48px;font-size:15px"><input type="checkbox">Block this person. You won't be matched with them again.</label>
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;border-top:1px solid #E2D9C6">
+<span style="font-size:14px;color:#5E6B5F">Reports are private. The person isn't told who reported them.</span>
+<button type="button" sc-camel-on-click="{{send}}" style="height:52px;padding:0 32px;border:0;border-radius:999px;background:#1F3D2B;color:#F5F0E6;font:inherit;font-size:16px;font-weight:700;cursor:pointer">Send report</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<section role="status" style="padding:28px;border-radius:28px;background:#1F3D2B;color:#F5F0E6;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:24px;font-weight:800;letter-spacing:-0.02em">Thanks for telling us.</h2>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#C8D5C0">We'll review your report and follow up by email.</p>
+<a href="Home.dc.html" style="align-self:flex-start;margin-top:8px;height:48px;padding:0 24px;border-radius:999px;background:#E8B04B;color:#1A2A1F;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">Back to home</a>
+</section>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1250}}">
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const who = ['Ana', 'Javier', 'Lucía', 'Mateo', 'Sam', 'Priya', 'The place', 'Something else'].map((label) => {
+      const on = s.who === label;
+      return {
+        label, on,
+        bg: on ? '#1F3D2B' : '#FBF8F1',
+        fg: on ? '#F5F0E6' : '#1A2A1F',
+        pick: () => this.setState({ who: label })
+      };
+    });
+    return {
+      who,
+      sent: !!s.sent,
+      notSent: !s.sent,
+      send: () => this.setState({ sent: true })
+    };
+  }
+}
+</script>
+
+
+</body></html>

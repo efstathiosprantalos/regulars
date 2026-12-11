@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>How was it</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1A2A1F;background:#F5F0E6}
+*{box-sizing:border-box}
+a{color:#1A2A1F}a:hover{color:#000000}
+textarea::placeholder{color:#6B6F62}
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;background:#F5F0E6">
+<dc-import name="AppNav" active="plans" hint-size="100%,72px"></dc-import>
+
+<main style="max-width:720px;margin:0 auto;padding:48px clamp(20px,4vw,40px) 72px;display:flex;flex-direction:column;gap:36px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:14px;font-weight:700;color:#5E6B5F">Today · Parque México</span>
+<h1 style="margin:0;font-size:clamp(32px,4.4vw,48px);line-height:1.08;font-weight:800;letter-spacing:-0.04em">How was pickup soccer?</h1>
+<p style="margin:0;font-size:16px;color:#5E6B5F">Takes 20 seconds. Only we see your answers.</p>
+</div>
+
+<section aria-labelledby="q1" style="display:flex;flex-direction:column;gap:12px">
+<h2 id="q1" style="margin:0;font-size:17px;font-weight:700">The plan</h2>
+<div role="group" aria-labelledby="q1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px">
+<sc-for list="{{rate}}" as="o" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{o.on}}" sc-camel-on-click="{{o.pick}}" style="height:64px;border:0;border-radius:20px;background:{{o.bg}};color:{{o.fg}};font:inherit;font-size:16px;font-weight:700;cursor:pointer">{{o.label}}</button>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="q2" style="display:flex;flex-direction:column;gap:12px">
+<h2 id="q2" style="margin:0;font-size:17px;font-weight:700">The spot</h2>
+<div role="group" aria-labelledby="q2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px">
+<sc-for list="{{spot}}" as="o" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{o.on}}" sc-camel-on-click="{{o.pick}}" style="height:64px;border:0;border-radius:20px;background:{{o.bg}};color:{{o.fg}};font:inherit;font-size:16px;font-weight:700;cursor:pointer">{{o.label}}</button>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="q3" style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-direction:column;gap:2px">
+<h2 id="q3" style="margin:0;font-size:17px;font-weight:700">Who made it fun? <span style="font-weight:600;color:#5E6B5F">Optional</span></h2>
+<span style="font-size:14px;color:#5E6B5F">They'll get a quiet thank-you. No names attached.</span>
+</div>
+<div role="group" aria-labelledby="q3" style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{shout}}" as="p" hint-placeholder-count="6">
+<button type="button" aria-pressed="{{p.on}}" sc-camel-on-click="{{p.toggle}}" style="height:44px;padding:0 18px;border:0;border-radius:999px;background:{{p.bg}};color:{{p.fg}};font:inherit;font-size:15px;font-weight:600;cursor:pointer">{{p.label}}</button>
+</sc-for>
+</div>
+</section>
+
+<section style="padding:20px;border-radius:20px;background:#FBF8F1;display:flex;align-items:center;justify-content:space-between;gap:16px">
+<div style="display:flex;flex-direction:column;gap:2px">
+<span id="more-label" style="font-size:16px;font-weight:700">More plans like this</span>
+<span style="font-size:14px;color:#5E6B5F">We'll suggest pickup soccer more often.</span>
+</div>
+<button type="button" aria-labelledby="more-label" aria-pressed="{{more}}" sc-camel-on-click="{{toggleMore}}" style="flex:0 0 auto;width:56px;height:32px;padding:3px;border:0;border-radius:999px;background:{{switchBg}};display:flex;justify-content:{{switchJustify}};cursor:pointer"><span style="width:26px;height:26px;border-radius:999px;background:#FBF8F1"></span></button>
+</section>
+
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="notes" style="font-size:17px;font-weight:700">Anything else?</label>
+<textarea id="notes" rows="3" placeholder="The field was busier than expected…" style="padding:14px 18px;border:0;border-radius:20px;background:#FBF8F1;font:inherit;font-size:16px;line-height:1.5;color:#1A2A1F;resize:vertical"></textarea>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;border-top:1px solid #E2D9C6">
+<a href="Report.dc.html" style="padding:12px 0;font-size:15px;font-weight:700">Something wrong? Report a problem</a>
+<a href="Home.dc.html" style="height:52px;padding:0 36px;border-radius:999px;background:#E8B04B;color:#1A2A1F;display:inline-flex;align-items:center;font-size:16px;font-weight:700;text-decoration:none">Done</a>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1150}}">
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const pickRow = (key, labels, colors) => labels.map((label, i) => {
+      const on = s[key] === label;
+      return {
+        label, on,
+        bg: on ? colors[i][0] : '#FBF8F1',
+        fg: on ? colors[i][1] : '#1A2A1F',
+        pick: () => this.setState({ [key]: label })
+      };
+    });
+    const tones = [['#1F3D2B', '#F5F0E6'], ['#D9C9A8', '#1A2A1F'], ['#C2643C', '#F5F0E6']];
+    const sh = s.shout || {};
+    const shout = ['Ana', 'Javier', 'Lucía', 'Mateo', 'Sam', 'Priya'].map((label) => {
+      const on = !!sh[label];
+      return {
+        label, on,
+        bg: on ? '#1F3D2B' : '#FBF8F1',
+        fg: on ? '#F5F0E6' : '#1A2A1F',
+        toggle: () => { const n = { ...sh }; if (n[label]) delete n[label]; else n[label] = 1; this.setState({ shout: n }); }
+      };
+    });
+    const more = s.more ?? true;
+    return {
+      rate: pickRow('rate', ['Loved it', 'It was fine', 'Not for me'], tones),
+      spot: pickRow('spot', ['Great spot', 'It was okay', 'Pick somewhere else'], tones),
+      shout,
+      more,
+      switchBg: more ? '#1F3D2B' : '#CDBF9F',
+      switchJustify: more ? 'flex-end' : 'flex-start',
+      toggleMore: () => this.setState({ more: !more })
+    };
+  }
+}
+</script>
+
+
+</body></html>

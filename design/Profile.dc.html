@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Profile and settings</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1A2A1F;background:#F5F0E6}
+*{box-sizing:border-box}
+a{color:#1A2A1F}a:hover{color:#000000}
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;background:#F5F0E6">
+<dc-import name="AppNav" active="profile" hint-size="100%,72px"></dc-import>
+
+<main style="max-width:1040px;margin:0 auto;padding:48px clamp(20px,4vw,40px) 72px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+
+<section aria-labelledby="me-h" style="flex:1 1 300px;min-width:0;padding:28px;border-radius:28px;background:#1F3D2B;color:#F5F0E6;display:flex;flex-direction:column;gap:16px">
+<span aria-hidden="true" style="width:88px;height:88px;border-radius:999px;background:#E8B04B;color:#1A2A1F;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800">AL</span>
+<div style="display:flex;flex-direction:column;gap:2px">
+<h1 id="me-h" style="margin:0;font-size:32px;font-weight:800;letter-spacing:-0.035em">Alex</h1>
+<span style="font-size:15px;color:#C8D5C0">Roma Norte, Mexico City</span>
+</div>
+<p style="margin:0;font-size:16px;line-height:1.5">New in town and always up for a game.</p>
+<a href="ProfileSetup.dc.html" style="align-self:flex-start;height:44px;padding:0 20px;border-radius:999px;background:#2C5239;color:#F5F0E6;display:inline-flex;align-items:center;font-size:14px;font-weight:700;text-decoration:none">Edit profile</a>
+</section>
+
+<div style="flex:2 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px">
+
+<section aria-labelledby="int-h" style="padding:20px 24px;border-radius:24px;background:#FBF8F1;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+<h2 id="int-h" style="margin:0;font-size:18px;font-weight:700">Interests</h2>
+<a href="Interests.dc.html" style="padding:10px 4px;font-size:14px;font-weight:700">Edit</a>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<span style="padding:8px 14px;border-radius:999px;background:#6E8B3D;color:#F5F0E6;font-size:14px;font-weight:600">Pickup soccer</span>
+<span style="padding:8px 14px;border-radius:999px;background:#D9C9A8;font-size:14px;font-weight:600">Climbing</span>
+<span style="padding:8px 14px;border-radius:999px;background:#8DB8CC;font-size:14px;font-weight:600">Coffee</span>
+<span style="padding:8px 14px;border-radius:999px;background:#C2643C;color:#F5F0E6;font-size:14px;font-weight:600">Board games</span>
+</div>
+</section>
+
+<section aria-labelledby="ww-h" style="padding:8px 24px;border-radius:24px;background:#FBF8F1">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px">
+<h2 id="ww-h" style="margin:0;font-size:18px;font-weight:700">Where and when</h2>
+<a href="WhereWhen.dc.html" style="padding:10px 4px;font-size:14px;font-weight:700">Edit</a>
+</div>
+<dl style="margin:0;display:flex;flex-direction:column">
+<div style="display:flex;gap:16px;padding:14px 0;border-bottom:1px solid #E2D9C6"><dt style="flex:0 0 120px;font-size:14px;font-weight:700;color:#5E6B5F">Area</dt><dd style="margin:0;font-size:15px">Roma Norte · walking distance</dd></div>
+<div style="display:flex;gap:16px;padding:14px 0 18px"><dt style="flex:0 0 120px;font-size:14px;font-weight:700;color:#5E6B5F">Usually free</dt><dd style="margin:0;font-size:15px;line-height:1.5">Weekday evenings, weekend mornings and afternoons</dd></div>
+</dl>
+</section>
+
+<section aria-labelledby="notif-h" style="padding:8px 24px;border-radius:24px;background:#FBF8F1">
+<h2 id="notif-h" style="margin:12px 0 0;font-size:18px;font-weight:700">Notifications</h2>
+<ul style="list-style:none;margin:0;padding:0">
+<sc-for list="{{notifs}}" as="n" hint-placeholder-count="3">
+<li style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:{{n.border}}">
+<span style="display:flex;flex-direction:column;gap:2px"><span id="{{n.id}}" style="font-size:15px;font-weight:700">{{n.label}}</span><span style="font-size:14px;color:#5E6B5F">{{n.sub}}</span></span>
+<button type="button" aria-labelledby="{{n.id}}" aria-pressed="{{n.on}}" sc-camel-on-click="{{n.toggle}}" style="flex:0 0 auto;width:56px;height:32px;padding:3px;border:0;border-radius:999px;background:{{n.bg}};display:flex;justify-content:{{n.justify}};cursor:pointer"><span style="width:26px;height:26px;border-radius:999px;background:#FBF8F1"></span></button>
+</li>
+</sc-for>
+</ul>
+</section>
+
+<section aria-labelledby="safety-h" style="padding:8px 24px;border-radius:24px;background:#E7DCC4">
+<h2 id="safety-h" style="margin:12px 0 0;font-size:18px;font-weight:700">Safety</h2>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #CDBF9F">
+<span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:700">Trusted contact</span><span style="font-size:14px;color:#56624F">Gets your plan details when you share them. Not set.</span></span>
+<button type="button" style="flex:0 0 auto;height:44px;padding:0 18px;border:1.5px solid #1A2A1F;border-radius:999px;background:transparent;color:#1A2A1F;font:inherit;font-size:14px;font-weight:700;cursor:pointer">Add</button>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #CDBF9F">
+<span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:700">Blocked people</span><span style="font-size:14px;color:#56624F">You won't be matched with them again. None yet.</span></span>
+</div>
+<div style="display:flex;gap:16px;padding:12px 0 14px;flex-wrap:wrap">
+<a href="Report.dc.html" style="padding:6px 0;font-size:14px;font-weight:700">Report a problem</a>
+<a href="#guidelines" style="padding:6px 0;font-size:14px;font-weight:700">Community guidelines</a>
+</div>
+</section>
+
+<section aria-labelledby="acct-h" style="padding:8px 24px;border-radius:24px;background:#FBF8F1">
+<h2 id="acct-h" style="margin:12px 0 0;font-size:18px;font-weight:700">Account</h2>
+<dl style="margin:0;display:flex;flex-direction:column">
+<div style="display:flex;gap:16px;padding:14px 0;border-bottom:1px solid #E2D9C6"><dt style="flex:0 0 120px;font-size:14px;font-weight:700;color:#5E6B5F">Email</dt><dd style="margin:0;font-size:15px">alex@example.com</dd></div>
+<div style="display:flex;gap:16px;padding:14px 0;border-bottom:1px solid #E2D9C6"><dt style="flex:0 0 120px;font-size:14px;font-weight:700;color:#5E6B5F">Phone</dt><dd style="margin:0;font-size:15px">Ending in 0000</dd></div>
+</dl>
+<div style="display:flex;gap:20px;padding:12px 0 14px;flex-wrap:wrap">
+<a href="Main.dc.html" style="padding:6px 0;font-size:14px;font-weight:700">Log out</a>
+<button type="button" style="padding:6px 0;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:#5E6B5F;text-decoration:underline;cursor:pointer">Delete account</button>
+</div>
+</section>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1450}}">
+class Component extends DCLogic {
+  renderVals() {
+    const s = (this.state && this.state.n) || { match: true, last: true, remind: true };
+    const items = [
+      { id: 'match', label: 'New plans that match you', sub: 'When people nearby are up for your interests' },
+      { id: 'last', label: 'Last-minute plans', sub: 'Things starting within the hour, close by' },
+      { id: 'remind', label: 'Reminders', sub: 'Before each plan you’re in' }
+    ];
+    const notifs = items.map((it, i) => {
+      const on = !!s[it.id];
+      return {
+        ...it,
+        id: 'n-' + it.id,
+        on,
+        bg: on ? '#1F3D2B' : '#CDBF9F',
+        justify: on ? 'flex-end' : 'flex-start',
+        border: i < items.length - 1 ? '1px solid #E2D9C6' : '0',
+        toggle: () => this.setState({ n: { ...s, [it.id]: !on } })
+      };
+    });
+    return { notifs };
+  }
+}
+</script>
+
+
+</body></html>
