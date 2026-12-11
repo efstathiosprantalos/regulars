@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 /** Spec 10: no user-facing string may mention these. Scans app/, components/ and emails/. */
-const BANNED = [/\bAI\b/, /\bagents?\b/i, /\bbots?\b/i, /\bmodels?\b/i, /\balgorithms?\b/i, /\bClaude\b/i, /\bLLMs?\b/i, /smart match/i];
+const BANNED = [/\bAI\b/, /\bagents?\b/i, /\bbots?\b/i, /\bmodels?\b/i, /\balgorithms?\b/i, /\bClaude\b/i, /\bLLMs?\b/i, /smart match/i, /\bIA\b/, /inteligencia artificial/i, /\bagentes?\b/i, /\balgoritmos?\b/i, /\bmodelos?\b/i];
 
 function files(dir: string): string[] {
   try {
@@ -27,7 +27,7 @@ function userStrings(src: string): string[] {
 }
 
 describe("copy rules", () => {
-  const all = ["app", "components", "emails"].flatMap(files);
+  const all = [...["app", "components", "emails"].flatMap(files), "lib/landingCopy.ts"];
   it("scans some files", () => expect(all.length).toBeGreaterThan(10));
   for (const f of all) {
     it(`no banned words in ${f}`, () => {

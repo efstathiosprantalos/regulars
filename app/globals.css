@@ -58,3 +58,27 @@ button:disabled {
   opacity: 0.6;
   cursor: not-allowed !important;
 }
+
+/* Landing header language switch: full name on wide screens, "ES"/"EN" on phones. */
+.lang-short {
+  display: none;
+}
+@media (max-width: 480px) {
+  .lang-full {
+    display: none;
+  }
+  .lang-short {
+    display: inline;
+  }
+  .header-actions {
+    gap: 4px !important;
+  }
+  .header-link {
+    padding: 12px 6px !important;
+    min-width: 44px;
+    text-align: center;
+  }
+  .header-cta {
+    padding: 0 16px !important;
+  }
+}

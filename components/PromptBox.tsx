@@ -34,6 +34,8 @@ export function PromptBox({
   marginTop,
   submitting,
   name = "ask",
+  submitLabel = "Find people",
+  voiceLabel = "Say it out loud",
 }: {
   label: string;
   placeholder: string;
@@ -45,6 +47,8 @@ export function PromptBox({
   marginTop: 8 | 28;
   submitting?: boolean;
   name?: string;
+  submitLabel?: string;
+  voiceLabel?: string;
 }) {
   const [voiceOk, setVoiceOk] = useState(false);
   const [listening, setListening] = useState(false);
@@ -123,7 +127,7 @@ export function PromptBox({
       {voiceOk && (
         <button
           type="button"
-          aria-label={listening ? "Stop listening" : "Say it out loud"}
+          aria-label={listening ? "Stop listening" : voiceLabel}
           aria-pressed={listening}
           onClick={toggleVoice}
           style={{
@@ -147,7 +151,7 @@ export function PromptBox({
       )}
       <button
         type="submit"
-        aria-label="Find people"
+        aria-label={submitLabel}
         disabled={submitting}
         style={{
           flex: "0 0 auto",
