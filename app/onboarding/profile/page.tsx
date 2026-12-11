@@ -1,25 +1,40 @@
-import { redirect } from "next/navigation";
-import { ProfileSetup } from "@/components/screens/ProfileSetup";
-import { INTERESTS, ME } from "@/lib/fixtures";
+import { getViewer } from "@/lib/session";
+import { supabaseServer } from "@/lib/db/server";
+import { saveProfile } from "@/lib/actions/onboarding";
+import { ProfileSetupClient } from "./ProfileSetupClient";
+import type { ProfileSetupInput } from "@/components/screens/ProfileSetup";
 
 export const metadata = { title: "Say hi" };
 
-export default function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<{ edit?: string }> }) {
+  const editing = (await searchParams).edit === "1";
+  const v = await getViewer();
+  const sb = await supabaseServer();
+  const { data } = await sb.from("profile_interests").select("tag_slug").eq("profile_id", v.userId);
+  const save = async (input: ProfileSetupInput) => {
+    "use server";
+    return saveProfile(input, editing);
+  };
+  const attested = !!v.profile.adult_attested_at && !!v.profile.guidelines_accepted_at;
   return (
-    <ProfileSetup
-      initial={{ firstName: ME.firstName, line: ME.line, phone: "", adult: false, guidelines: false, photoPath: null }}
-      homeLabel={ME.homeLabel}
-      interests={INTERESTS}
-      photoUrl={null}
-      backHref="/onboarding/where-when"
-      uploadPhoto={async () => {
-        "use server";
-        return { ok: false, error: "Photo upload arrives with sign-in." };
+    <ProfileSetupClient
+      userId={v.userId}
+      initial={{
+        firstName: v.profile.first_name,
+        line: v.profile.line,
+        phone: v.profile.phone_e164 ?? "",
+        adult: attested,
+        guidelines: attested,
+        photoPath: v.profile.photo_path,
       }}
-      save={async () => {
-        "use server";
-        redirect("/home");
-      }}
+      homeLabel={v.profile.home_label ?? ""}
+      interests={(data ?? []).map((r) => r.tag_slug as string)}
+      customInterest={v.profile.custom_interest}
+      photoUrl={v.photoUrl}
+      backHref={editing ? "/profile" : "/onboarding/where-when"}
+      submitLabel={editing ? "Save" : "Finish"}
+      editing={editing && attested}
+      save={save}
     />
   );
 }

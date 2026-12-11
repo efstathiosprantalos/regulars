@@ -1,0 +1,28 @@
+-- Generated from lib/activities.ts by scripts/gen-activity-tags.ts. Group sizes are first guesses (open question 1).
+insert into public.activity_tags (slug, label, category, min_group, max_group, default_minutes, venue_types) values
+  ('pickup-soccer', 'Pickup soccer', 'Sports', 6, 14, 90, array['athletic_field', 'park', 'sports_complex']),
+  ('basketball', 'Basketball', 'Sports', 4, 10, 90, array['athletic_field', 'park', 'sports_complex']),
+  ('tennis', 'Tennis', 'Sports', 2, 4, 90, array['sports_complex', 'sports_club', 'park', 'athletic_field']),
+  ('volleyball', 'Volleyball', 'Sports', 4, 12, 90, array['park', 'beach', 'sports_complex', 'athletic_field']),
+  ('hiking', 'Hiking', 'Outdoors', 2, 8, 180, array['hiking_area', 'park', 'national_park', 'state_park']),
+  ('running', 'Running', 'Outdoors', 2, 10, 60, array['park', 'athletic_field']),
+  ('climbing', 'Climbing', 'Outdoors', 2, 5, 120, array['gym', 'fitness_center', 'sports_complex']),
+  ('cycling', 'Cycling', 'Outdoors', 2, 8, 120, array['park', 'cafe', 'coffee_shop']),
+  ('coffee', 'Coffee', 'Food and drink', 2, 4, 60, array['cafe', 'coffee_shop']),
+  ('brunch', 'Brunch', 'Food and drink', 2, 6, 90, array['brunch_restaurant', 'breakfast_restaurant', 'cafe', 'restaurant']),
+  ('tacos', 'Tacos', 'Food and drink', 2, 6, 60, array['mexican_restaurant', 'restaurant']),
+  ('wine', 'Wine', 'Food and drink', 2, 6, 90, array['wine_bar', 'bar', 'restaurant']),
+  ('board-games', 'Board games', 'Games', 3, 6, 150, array['cafe', 'bar', 'coffee_shop']),
+  ('trivia', 'Trivia', 'Games', 3, 6, 120, array['bar', 'pub', 'restaurant']),
+  ('chess', 'Chess', 'Games', 2, 6, 90, array['park', 'cafe', 'library', 'community_center']),
+  ('video-games', 'Video games', 'Games', 2, 6, 120, array['video_arcade', 'amusement_center', 'internet_cafe', 'bar']),
+  ('photography', 'Photography', 'Creative', 2, 8, 120, array['park', 'plaza', 'tourist_attraction', 'museum']),
+  ('sketching', 'Sketching', 'Creative', 2, 8, 90, array['park', 'cafe', 'museum', 'art_gallery']),
+  ('live-music', 'Live music', 'Creative', 2, 8, 150, array['bar', 'live_music_venue', 'concert_hall', 'night_club']),
+  ('pottery', 'Pottery', 'Creative', 2, 6, 120, array['art_studio', 'community_center', 'cultural_center']),
+  ('book-club', 'Book club', 'Easygoing', 3, 8, 90, array['cafe', 'library', 'book_store', 'coffee_shop']),
+  ('walks', 'Walks', 'Easygoing', 2, 8, 60, array['park', 'plaza']),
+  ('movies', 'Movies', 'Easygoing', 2, 6, 150, array['movie_theater']),
+  ('language-exchange', 'Language exchange', 'Easygoing', 2, 8, 90, array['cafe', 'bar', 'library', 'community_center'])
+on conflict (slug) do update set label = excluded.label, category = excluded.category, min_group = excluded.min_group,
+  max_group = excluded.max_group, default_minutes = excluded.default_minutes, venue_types = excluded.venue_types;

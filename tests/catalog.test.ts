@@ -21,3 +21,11 @@ describe("describeSlots", () => {
     expect(describeSlots(["weekday_evening", "weekend_morning", "weekend_afternoon"])).toBe("Weekday evenings, weekend mornings and afternoons");
   });
 });
+
+describe("activity_tags migration", () => {
+  it("matches lib/activities.ts (regenerate with pnpm tsx scripts/gen-activity-tags.ts)", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { activityTagsSql } = await import("../scripts/gen-activity-tags");
+    expect(readFileSync("supabase/migrations/20261210000004_activity_tags.sql", "utf8")).toBe(activityTagsSql());
+  });
+});
